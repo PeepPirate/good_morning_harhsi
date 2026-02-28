@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Love</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #ffc0cb;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Container to keep elements centered on all screens */
+        .content-wrapper {
+            width: 100%;
+            max-width: 400px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: clamp(1.5rem, 8vw, 2.5rem); /* Responsive font size */
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        #revealBtn {
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.3);
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #revealBtn:active {
+            transform: scale(0.9);
+        }
+
+        /* Responsive Big Heart */
+        #heartContainer {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90vw; /* Takes up 90% of phone width */
+            max-width: 400px;
+            z-index: 100;
+        }
+
+        .heart-svg {
+            width: 100%;
+            height: auto;
+            fill: #e91e63;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+            animation: pulse 1.5s infinite;
+        }
+
+        .heart-text {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: clamp(1rem, 5vw, 1.4rem);
+            width: 70%;
+            line-height: 1.4;
+            pointer-events: none;
+        }
+
+        /* Falling Decorations */
+        .emoji {
+            position: absolute;
+            top: -50px;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Smooth reveal animation */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -40%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mainContent" class="content-wrapper">
+        <h1>good morning harshi my love</h1>
+        <button id="revealBtn" onclick="showHeart()">Tap for a surprise 💖</button>
+    </div>
+
+    <div id="heartContainer">
+        <svg class="heart-svg" viewBox="0 0 32 32">
+            <path d="M16 28.5L14.1 26.7C7.33 20.55 3 16.61 3 11.85 3 7.96 6.06 4.9 9.95 4.9c2.2 0 4.31 1.02 5.65 2.63 1.34-1.61 3.45-2.63 5.65-2.63 3.89 0 6.95 3.06 6.95 6.95 0 4.76-4.33 8.7-11.1 14.85L16 28.5z"/>
+        </svg>
+        <div class="heart-text">i love you harshi more then anything</div>
+    </div>
+
+    <script>
+        // Better emoji generator for mobile performance
+        const emojis = ['❤️', '💖', '💋', '😘', '💕'];
+        function createEmoji() {
+            const e = document.createElement('div');
+            e.className = 'emoji';
+            e.style.left = Math.random() * 100 + 'vw';
+            e.style.fontSize = Math.random() * 15 + 15 + 'px';
+            e.style.animationDuration = Math.random() * 3 + 3 + 's';
+            e.style.opacity = Math.random();
+            e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            document.body.appendChild(e);
+            
+            e.addEventListener('animationend', () => e.remove());
+        }
+
+        // Reduced frequency for mobile CPU savings
+        setInterval(createEmoji, 400);
+
+        function showHeart() {
+            document.getElementById('mainContent').style.transition = "opacity 0.5s";
+            document.getElementById('mainContent').style.opacity = "0";
+            
+            setTimeout(() => {
+                document.getElementById('mainContent').style.display = 'none';
+                const heart = document.getElementById('heartContainer');
+                heart.style.display = 'block';
+                heart.classList.add('fade-in');
+            }, 500);
+        }
+    </script>
+</body>
+</html>
